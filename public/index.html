@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevOps E-Commerce Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f9; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 300px; }
+    button { background: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🛒 Sample E-Commerce Store</h1>
+  <div class="card">
+    <h3>Demo Laptop</h3>
+    <p>Price: $999</p>
+    <button onclick="buyItem()">Place Order</button>
+  </div>
+  <p id="response"></p>
+
+  <script>
+    async function buyItem() {
+      const res = await fetch('/api/order');
+      const data = await res.json();
+      document.getElementById('response').innerText = data.message + ' (Order ID: ' + data.orderId + ')';
+    }
+  </script>
+</body>
+</html>

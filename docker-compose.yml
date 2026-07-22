@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # The E-Commerce Application Service
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgres://devuser:devpassword@db:5432/ecommercedb
+      - PORT=3000
+    depends_on:
+      - db
+
+  # The PostgreSQL Database Service
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: ecommercedb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
